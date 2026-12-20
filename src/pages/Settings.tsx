@@ -488,7 +488,7 @@ export function Settings() {
           <div className="flex flex-wrap items-center gap-3">
             <div>
               <div className="text-[13.5px] font-semibold text-white">
-                Infinity Launcher <span className="font-pixel text-[10px] text-white/40">v1.0.0</span>
+                Infinity Launcher <span className="font-pixel text-[10px] text-white/40">v2.0.0</span>
               </div>
               <div className="mt-0.5 text-[11.5px] text-white/35">
                 {platformLabel(system?.os ?? '')} · {system?.arch ?? 'x64'} ·{' '}

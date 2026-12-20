@@ -1,4 +1,4 @@
-import { Boxes, Compass, Home, Settings2, Wrench } from 'lucide-react';
+import { Boxes, Compass, Home, Puzzle, Settings2, Wrench } from 'lucide-react';
 import { useLauncher } from '../../store/launcher';
 import type { Route } from '../../store/launcher';
 import { cn } from '../../lib/util';
@@ -7,7 +7,7 @@ const ITEMS: Array<{ id: Route; label: string; icon: typeof Home }> = [
   { id: 'home', label: 'Home', icon: Home },
   { id: 'instances', label: 'Library', icon: Boxes },
   { id: 'discover', label: 'Discover', icon: Compass },
-  { id: 'content', label: 'Content', icon: Boxes },
+  { id: 'content', label: 'Content', icon: Puzzle },
   { id: 'tools', label: 'Tools', icon: Wrench },
   { id: 'settings', label: 'Settings', icon: Settings2 },
 ];
@@ -15,9 +15,6 @@ const ITEMS: Array<{ id: Route; label: string; icon: typeof Home }> = [
 export function MobileNav() {
   const route = useLauncher((state) => state.route);
   const setRoute = useLauncher((state) => state.setRoute);
-  const runningCount = useLauncher(
-    (state) => Object.values(state.running).filter((entry) => entry.running).length,
-  );
 
   return (
     <nav className="mobile-nav safe-x relative z-30 flex flex-none items-stretch justify-between gap-1 border-t border-white/[0.07] bg-ink-900/85 px-2 pt-2 backdrop-blur-2xl lg:hidden">
@@ -40,9 +37,6 @@ export function MobileNav() {
               )}
             >
               <Icon className={cn('h-[18px] w-[18px]', active && 'text-violet-200')} />
-              {item.id === 'console' && runningCount > 0 ? (
-                <span className="absolute right-2 top-1 h-1.5 w-1.5 rounded-full bg-emerald-400 ring-2 ring-ink-900" />
-              ) : null}
             </span>
             <span className="text-[10px] font-medium tracking-wide">{item.label}</span>
           </button>

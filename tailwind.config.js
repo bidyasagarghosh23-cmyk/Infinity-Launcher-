@@ -66,6 +66,10 @@ export default {
           '33%': { transform: 'translate3d(24px,-16px,0)' },
           '66%': { transform: 'translate3d(-18px,12px,0)' },
         },
+        'slow-zoom': {
+          '0%': { transform: 'scale(1)' },
+          '100%': { transform: 'scale(1.07)' },
+        },
         shimmer: {
           '0%': { backgroundPosition: '-200% 0' },
           '100%': { backgroundPosition: '200% 0' },
@@ -96,6 +100,7 @@ export default {
       animation: {
         float: 'float 12s ease-in-out infinite',
         drift: 'drift 18s ease-in-out infinite',
+        'slow-zoom': 'slow-zoom 26s ease-in-out infinite alternate',
         shimmer: 'shimmer 2.4s linear infinite',
         'fade-up': 'fade-up 0.5s cubic-bezier(0.16,1,0.3,1) both',
         'fade-in': 'fade-in 0.35s ease-out both',

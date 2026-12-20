@@ -852,7 +852,34 @@ const APPEARANCE_KEY = 'infinity-launcher.demo.appearance.v1';
 function readDemoArray<T>(key: string): T[] {
   try { return JSON.parse(localStorage.getItem(key) ?? '[]') as T[]; } catch { return []; }
 }
-let demoContent: ContentItem[] = readDemoArray<ContentItem>(CONTENT_KEY);
+
+/** Fresh demo installs a starter library so Home and Content aren't empty. */
+function seedDemoContent(): ContentItem[] {
+  const now = Math.floor(Date.now() / 1000);
+  const fabricMods: ContentItem[] = [
+    { id: 'sodium', instanceId: 'fabric-1.21.1', kind: 'mod', name: 'Sodium', fileName: 'sodium-0.6.5+mc1.21.1.jar', enabled: true, sizeBytes: 1_240_000, source: 'modrinth', projectId: 'sodium', versionId: 'sodium-demo', installedAt: now - 86400 * 12 },
+    { id: 'lithium', instanceId: 'fabric-1.21.1', kind: 'mod', name: 'Lithium', fileName: 'lithium-0.13.1+mc1.21.1.jar', enabled: true, sizeBytes: 486_000, source: 'modrinth', projectId: 'lithium', versionId: 'lithium-demo', installedAt: now - 86400 * 12 },
+    { id: 'iris', instanceId: 'fabric-1.21.1', kind: 'mod', name: 'Iris Shaders', fileName: 'iris-1.8.1+mc1.21.1.jar', enabled: true, sizeBytes: 2_680_000, source: 'modrinth', projectId: 'iris', versionId: 'iris-demo', installedAt: now - 86400 * 11 },
+    { id: 'fabric-api', instanceId: 'fabric-1.21.1', kind: 'mod', name: 'Fabric API', fileName: 'fabric-api-0.102.1+1.21.1.jar', enabled: true, sizeBytes: 2_110_000, source: 'modrinth', projectId: 'fabric-api', versionId: 'fabric-api-demo', installedAt: now - 86400 * 12 },
+    { id: 'modmenu', instanceId: 'fabric-1.21.1', kind: 'mod', name: 'Mod Menu', fileName: 'modmenu-11.0.3.jar', enabled: false, sizeBytes: 692_000, source: 'modrinth', projectId: 'modmenu', versionId: 'modmenu-demo', installedAt: now - 86400 * 8 },
+  ];
+  const extras: ContentItem[] = [
+    { id: 'complementary', instanceId: 'fabric-1.21.1', kind: 'shader', name: 'Complementary Reimagined', fileName: 'ComplementaryReimagined_r5.3.zip', enabled: true, sizeBytes: 3_140_000, source: 'modrinth', projectId: 'complementary', versionId: 'complementary-demo', installedAt: now - 86400 * 7 },
+    { id: 'faithful', instanceId: 'fabric-1.21.1', kind: 'resourcepack', name: 'Faithful 32x', fileName: 'Faithful-32x-1.21.zip', enabled: false, sizeBytes: 12_400_000, source: 'modrinth', projectId: 'faithful', versionId: 'faithful-demo', installedAt: now - 86400 * 9 },
+    { id: 'jei', instanceId: 'forge-1.20.1', kind: 'mod', name: 'Just Enough Items', fileName: 'jei-1.20.1-forge-15.3.0.4.jar', enabled: true, sizeBytes: 1_320_000, source: 'modrinth', projectId: 'jei', versionId: 'jei-demo', installedAt: now - 86400 * 9 },
+    { id: 'create', instanceId: 'forge-1.20.1', kind: 'mod', name: 'Create', fileName: 'create-1.20.1-0.5.1f.jar', enabled: true, sizeBytes: 15_800_000, source: 'modrinth', projectId: 'create', versionId: 'create-demo', installedAt: now - 86400 * 9 },
+    { id: 'journeymap', instanceId: 'forge-1.20.1', kind: 'mod', name: 'JourneyMap', fileName: 'journeymap-5.10.3-forge-1.20.1.jar', enabled: true, sizeBytes: 5_910_000, source: 'modrinth', projectId: 'journeymap', versionId: 'journeymap-demo', installedAt: now - 86400 * 9 },
+  ];
+  return [...fabricMods, ...extras];
+}
+
+function readDemoContent(): ContentItem[] {
+  const raw = localStorage.getItem(CONTENT_KEY);
+  if (raw === null) return seedDemoContent();
+  try { return JSON.parse(raw) as ContentItem[]; } catch { return []; }
+}
+
+let demoContent: ContentItem[] = readDemoContent();
 let demoAppearance: AppearanceProfile[] = readDemoArray<AppearanceProfile>(APPEARANCE_KEY);
 let demoWorlds: WorldItem[] = [
   { id: 'skyblock', instanceId: 'fabric-1.21.1', name: 'Skyblock Reborn', folderName: 'skyblock', sizeBytes: 48_200_000, modifiedAt: Math.floor(Date.now() / 1000) - 7200 },

@@ -59,7 +59,7 @@ export function TopBar() {
             onChange={(event) => setSearch(event.target.value)}
             onFocus={() => route !== 'instances' && useLauncher.setState({ route: 'instances' })}
             placeholder="Search or Ctrl+K…"
-            className="h-9 w-44 rounded-xl border border-white/10 bg-black/25 pl-9 pr-3 text-[12.5px] text-white placeholder:text-white/25 transition focus:w-60 focus:border-violet-500/50 focus:outline-none focus:ring-2 focus:ring-violet-500/20 xl:w-56"
+            className="h-9 w-52 rounded-xl border border-white/10 bg-black/25 pl-9 pr-3 text-[12.5px] text-white placeholder:text-white/25 transition focus:border-violet-500/50 focus:bg-black/40 focus:outline-none focus:ring-2 focus:ring-violet-500/20 xl:w-60"
           />
         </div>
 

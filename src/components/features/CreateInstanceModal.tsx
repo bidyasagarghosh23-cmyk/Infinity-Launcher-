@@ -41,7 +41,6 @@ export function CreateInstanceModal({
   const [icon, setIcon] = useState('grass');
   const [ram, setRam] = useState(settings?.ramMb ?? 4096);
   const [query, setQuery] = useState('');
-  const [step, setStep] = useState<'details' | 'version'>('details');
   const [submitting, setSubmitting] = useState(false);
 
   const releases = useMemo(() => {
@@ -57,7 +56,6 @@ export function CreateInstanceModal({
 
   useEffect(() => {
     if (!open) return;
-    setStep('details');
     setQuery('');
     setLoaderVersion(null);
   }, [open]);
@@ -304,8 +302,6 @@ export function CreateInstanceModal({
             never leak between profiles.
           </p>
         </div>
-
-        {step === 'version' ? null : null}
       </div>
     </Modal>
   );
